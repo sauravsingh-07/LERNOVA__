@@ -1,0 +1,6 @@
+{
+  "name": "LERNOVA",
+  "description": "AI-powered inclusive learning platform with text simplification, multilingual study tools, audio reading, Ask Your PDF tutor, smart quizzes, and image-to-explanation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
