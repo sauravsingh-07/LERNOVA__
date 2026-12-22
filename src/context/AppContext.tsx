@@ -97,11 +97,11 @@ const DEFAULT_PROFILE: UserProfile = {
 };
 
 const READER_BG_MAP: Record<AccessibilitySettings['readerBg'], { light: string; fgLight: string; dark: string; fgDark: string }> = {
-  default: { light: '#FFFFFF', fgLight: '#0F172A', dark: '#121826', fgDark: '#F1F5F9' },
-  warm: { light: '#FBF5E6', fgLight: '#292014', dark: '#1D1912', fgDark: '#F5EFE2' },
-  mint: { light: '#EFF8F3', fgLight: '#132A1E', dark: '#102019', fgDark: '#E6F5EC' },
-  sky: { light: '#EFF5FC', fgLight: '#112238', dark: '#101B2B', fgDark: '#E7F0FA' },
-  dark: { light: '#111827', fgLight: '#F3F4F6', dark: '#0B0F1A', fgDark: '#F8FAFC' },
+  default: { light: '#171326', fgLight: '#F3EEFC', dark: '#171326', fgDark: '#F3EEFC' },
+  warm: { light: '#1F1729', fgLight: '#F3EEFC', dark: '#1F1729', fgDark: '#F3EEFC' },
+  mint: { light: '#18142C', fgLight: '#EEE8FA', dark: '#18142C', fgDark: '#EEE8FA' },
+  sky: { light: '#141229', fgLight: '#ECE8FB', dark: '#141229', fgDark: '#ECE8FB' },
+  dark: { light: '#100E1C', fgLight: '#F3EEFC', dark: '#100E1C', fgDark: '#F3EEFC' },
 };
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -180,33 +180,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Apply global theme + accessibility reader CSS custom properties
   useEffect(() => {
     const root = document.documentElement;
-    if (settings.theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
+    root.classList.add('dark');
+    root.setAttribute('data-theme-shade', settings.theme === 'light' ? 'velvet' : 'obsidian');
     root.setAttribute('data-font-mode', settings.fontMode);
     root.setAttribute('data-contrast', settings.highContrast ? 'high' : 'normal');
 
     const fontMap = {
-      standard: '"DM Sans", system-ui, sans-serif',
+      standard: '"Plus Jakarta Sans", system-ui, sans-serif',
       dyslexia: '"Lexend", "Atkinson Hyperlegible", system-ui, sans-serif',
-      hyperlegible: '"Atkinson Hyperlegible", "DM Sans", system-ui, sans-serif',
+      hyperlegible: '"Atkinson Hyperlegible", "Plus Jakarta Sans", system-ui, sans-serif',
     };
-    const palette = READER_BG_MAP[settings.readerBg] ?? READER_BG_MAP.default;
+    const palette = READER_BG_MAP[settings.readerBg] ?? READER_BG_MAP.dark;
 
     root.style.setProperty('--lernova-reader-font', fontMap[settings.fontMode]);
     root.style.setProperty('--lernova-reader-size', `${settings.fontSize}px`);
     root.style.setProperty('--lernova-reader-line', String(settings.lineSpacing));
     root.style.setProperty('--lernova-reader-spacing', `${settings.letterSpacing}em`);
-    root.style.setProperty(
-      '--lernova-reader-bg',
-      settings.theme === 'dark' ? palette.dark : palette.light,
-    );
-    root.style.setProperty(
-      '--lernova-reader-fg',
-      settings.theme === 'dark' ? palette.fgDark : palette.fgLight,
-    );
+    root.style.setProperty('--lernova-reader-bg', palette.dark);
+    root.style.setProperty('--lernova-reader-fg', palette.fgDark);
   }, [settings]);
 
   // Subscribe to Firebase Auth & hydrate Cloud SQL profile when signed in

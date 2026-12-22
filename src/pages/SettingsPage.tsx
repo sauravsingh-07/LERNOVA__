@@ -24,11 +24,11 @@ export const SettingsPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A66AFF]">
             Saved automatically to device · Syncs to Cloud SQL when signed in
           </p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-white">
-            Profile & Accessibility Settings
+          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#F3EEFC]">
+            Profile &amp; Accessibility Settings
           </h2>
         </div>
         <div className="flex items-center gap-2">
@@ -36,7 +36,7 @@ export const SettingsPage: React.FC = () => {
           <button
             type="button"
             onClick={resetSettings}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="ln-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset Defaults
@@ -48,18 +48,18 @@ export const SettingsPage: React.FC = () => {
         {/* Profile Form */}
         <form
           onSubmit={(e) => void handleSaveProfile(e)}
-          className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5 dark:border-slate-800 dark:bg-[#121826]"
+          className="ln-card space-y-4 rounded-2xl p-6 lg:col-span-5"
         >
-          <h3 className="font-display text-base font-semibold text-slate-950 dark:text-white">
+          <h3 className="font-display text-base font-semibold text-[#F3EEFC]">
             Learner Profile
           </h3>
           {!user && (
-            <div className="rounded-xl bg-indigo-50/70 p-3.5 text-xs text-indigo-900 dark:bg-indigo-950/40 dark:text-indigo-200">
+            <div className="rounded-xl border border-[#A66AFF]/30 bg-[#261A3D]/80 p-3.5 text-xs text-[#DCCBFA]">
               Currently in local Guest Mode.{' '}
               <button
                 type="button"
                 onClick={() => navigate('auth')}
-                className="font-semibold underline"
+                className="font-semibold text-[#F3EEFC] underline hover:text-[#DCCBFA]"
               >
                 Sign in with Google
               </button>{' '}
@@ -68,7 +68,7 @@ export const SettingsPage: React.FC = () => {
           )}
 
           <div>
-            <label htmlFor="profile-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="profile-name" className="block text-xs font-semibold text-[#DCCBFA]">
               Display name
             </label>
             <input
@@ -76,22 +76,22 @@ export const SettingsPage: React.FC = () => {
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+              className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
             />
           </div>
 
           <div>
-            <label htmlFor="profile-lang" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="profile-lang" className="block text-xs font-semibold text-[#DCCBFA]">
               Preferred learning language
             </label>
             <select
               id="profile-lang"
               value={preferredLanguage}
               onChange={(e) => setPreferredLanguage(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+              className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
             >
               {LANGUAGE_OPTIONS.map((l) => (
-                <option key={l.code} value={l.name}>
+                <option key={l.code} value={l.name} className="bg-[#12101F] text-[#F3EEFC]">
                   {l.name} ({l.native})
                 </option>
               ))}
@@ -99,7 +99,7 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div>
-            <label htmlFor="profile-goal" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="profile-goal" className="block text-xs font-semibold text-[#DCCBFA]">
               Daily study goal (minutes)
             </label>
             <input
@@ -109,13 +109,13 @@ export const SettingsPage: React.FC = () => {
               max={480}
               value={dailyGoalMinutes}
               onChange={(e) => setDailyGoalMinutes(Number(e.target.value))}
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-mono tabular-nums dark:border-slate-700 dark:bg-slate-950"
+              className="ln-input mt-1 w-full rounded-xl px-3 py-2 font-mono text-sm tabular-nums"
             />
           </div>
 
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="ln-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
           >
             <Save className="h-4 w-4" aria-hidden="true" />
             Save Profile Preferences
@@ -123,46 +123,46 @@ export const SettingsPage: React.FC = () => {
         </form>
 
         {/* Accessibility Reader Controls */}
-        <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-[#121826]">
-          <h3 className="font-display text-base font-semibold text-slate-950 dark:text-white">
+        <section className="ln-card-elevated space-y-5 rounded-2xl p-6 lg:col-span-7">
+          <h3 className="font-display text-base font-semibold text-[#F3EEFC]">
             Accessibility Reader Customization
           </h3>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="set-font-mode" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="set-font-mode" className="block text-xs font-semibold text-[#DCCBFA]">
                 Typeface mode
               </label>
               <select
                 id="set-font-mode"
                 value={settings.fontMode}
                 onChange={(e) => updateSettings({ fontMode: e.target.value as FontMode })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
               >
-                <option value="standard">Standard (DM Sans)</option>
-                <option value="dyslexia">Dyslexia-Friendly (Lexend)</option>
-                <option value="hyperlegible">Low-Vision (Atkinson Hyperlegible)</option>
+                <option value="standard" className="bg-[#12101F] text-[#F3EEFC]">Standard (Plus Jakarta Sans)</option>
+                <option value="dyslexia" className="bg-[#12101F] text-[#F3EEFC]">Dyslexia-Friendly (Lexend)</option>
+                <option value="hyperlegible" className="bg-[#12101F] text-[#F3EEFC]">Low-Vision (Atkinson Hyperlegible)</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="set-theme" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Interface theme
+              <label htmlFor="set-theme" className="block text-xs font-semibold text-[#DCCBFA]">
+                Dark purple shade
               </label>
               <select
                 id="set-theme"
                 value={settings.theme}
                 onChange={(e) => updateSettings({ theme: e.target.value as 'light' | 'dark' })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
               >
-                <option value="light">Light Mode</option>
-                <option value="dark">Dark Mode</option>
+                <option value="dark" className="bg-[#12101F] text-[#F3EEFC]">Obsidian Violet</option>
+                <option value="light" className="bg-[#12101F] text-[#F3EEFC]">Velvet Plum</option>
               </select>
             </div>
 
             <div>
-              <label htmlFor="set-font-size" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Reader font size: <span className="font-mono tabular-nums">{settings.fontSize}px</span>
+              <label htmlFor="set-font-size" className="block text-xs font-semibold text-[#DCCBFA]">
+                Reader font size: <span className="font-mono text-[#A66AFF] tabular-nums">{settings.fontSize}px</span>
               </label>
               <input
                 id="set-font-size"
@@ -172,13 +172,13 @@ export const SettingsPage: React.FC = () => {
                 step={1}
                 value={settings.fontSize}
                 onChange={(e) => updateSettings({ fontSize: Number(e.target.value) })}
-                className="mt-2 w-full accent-indigo-600"
+                className="mt-2 w-full accent-[#A66AFF]"
               />
             </div>
 
             <div>
-              <label htmlFor="set-line-spacing" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Line spacing: <span className="font-mono tabular-nums">{settings.lineSpacing.toFixed(1)}x</span>
+              <label htmlFor="set-line-spacing" className="block text-xs font-semibold text-[#DCCBFA]">
+                Line spacing: <span className="font-mono text-[#A66AFF] tabular-nums">{settings.lineSpacing.toFixed(1)}x</span>
               </label>
               <input
                 id="set-line-spacing"
@@ -188,13 +188,13 @@ export const SettingsPage: React.FC = () => {
                 step={0.1}
                 value={settings.lineSpacing}
                 onChange={(e) => updateSettings({ lineSpacing: Number(e.target.value) })}
-                className="mt-2 w-full accent-indigo-600"
+                className="mt-2 w-full accent-[#A66AFF]"
               />
             </div>
 
             <div>
-              <label htmlFor="set-letter-spacing" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Letter spacing: <span className="font-mono tabular-nums">{settings.letterSpacing.toFixed(2)}em</span>
+              <label htmlFor="set-letter-spacing" className="block text-xs font-semibold text-[#DCCBFA]">
+                Letter spacing: <span className="font-mono text-[#A66AFF] tabular-nums">{settings.letterSpacing.toFixed(2)}em</span>
               </label>
               <input
                 id="set-letter-spacing"
@@ -204,43 +204,43 @@ export const SettingsPage: React.FC = () => {
                 step={0.02}
                 value={settings.letterSpacing}
                 onChange={(e) => updateSettings({ letterSpacing: Number(e.target.value) })}
-                className="mt-2 w-full accent-indigo-600"
+                className="mt-2 w-full accent-[#A66AFF]"
               />
             </div>
 
             <div>
-              <label htmlFor="set-reader-bg" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                Reading background tint
+              <label htmlFor="set-reader-bg" className="block text-xs font-semibold text-[#DCCBFA]">
+                Reading surface tint
               </label>
               <select
                 id="set-reader-bg"
                 value={settings.readerBg}
                 onChange={(e) => updateSettings({ readerBg: e.target.value as ReaderBg })}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
               >
-                <option value="default">Neutral White / Slate</option>
-                <option value="warm">Warm Cream (reduced glare)</option>
-                <option value="mint">Soft Mint</option>
-                <option value="sky">Calm Sky</option>
-                <option value="dark">Deep Dark</option>
+                <option value="default" className="bg-[#12101F] text-[#F3EEFC]">Royal Slate</option>
+                <option value="warm" className="bg-[#12101F] text-[#F3EEFC]">Warm Plum (reduced glare)</option>
+                <option value="mint" className="bg-[#12101F] text-[#F3EEFC]">Soft Dusk</option>
+                <option value="sky" className="bg-[#12101F] text-[#F3EEFC]">Midnight Indigo</option>
+                <option value="dark" className="bg-[#12101F] text-[#F3EEFC]">Deep Obsidian</option>
               </select>
             </div>
           </div>
 
-          <label className="flex items-center gap-3 rounded-xl border border-slate-200 p-3.5 text-sm font-medium text-slate-800 dark:border-slate-800 dark:text-slate-200">
+          <label className="flex items-center gap-3 rounded-xl border border-[#302642] bg-[#12101F] p-3.5 text-sm font-medium text-[#F3EEFC]">
             <input
               type="checkbox"
               checked={settings.highContrast}
               onChange={(e) => updateSettings({ highContrast: e.target.checked })}
-              className="h-4 w-4 accent-indigo-600"
+              className="h-4 w-4 accent-[#A66AFF]"
             />
-            High contrast mode & enhanced keyboard focus rings
+            High contrast mode &amp; enhanced keyboard focus rings
           </label>
 
           {/* Live Preview */}
           <div>
-            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">Live Reader Preview</p>
-            <div className="lernova-reader-surface mt-2 rounded-xl border border-slate-200 p-5 dark:border-slate-700">
+            <p className="text-xs font-semibold text-[#AAA0BD]">Live Reader Preview</p>
+            <div className="lernova-reader-surface mt-2 rounded-2xl border border-[#302642] p-5">
               Every student learns differently. Adjusting font family, spacing, and surface contrast helps
               reduce visual stress and makes dense study material easier to understand at any speed.
             </div>

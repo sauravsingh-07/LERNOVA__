@@ -31,8 +31,8 @@ export const DEFAULT_ACCESSIBILITY: AccessibilitySettings = {
   lineSpacing: 1.7,
   letterSpacing: 0,
   highContrast: false,
-  readerBg: 'default',
-  theme: 'light',
+  readerBg: 'dark',
+  theme: 'dark',
   ttsSpeed: 1.0,
   ttsVoice: '',
 };

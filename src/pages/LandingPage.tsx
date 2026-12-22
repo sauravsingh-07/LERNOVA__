@@ -10,6 +10,7 @@ import {
   ListChecks,
   MessageSquare,
   Mic,
+  Sparkles,
   WifiOff,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
@@ -29,6 +30,7 @@ const PLATFORM_TOOLS: Array<{
   page: PageId;
   icon: React.FC<{ className?: string }>;
   meta: string;
+  featured?: boolean;
 }> = [
   {
     num: '01',
@@ -38,6 +40,7 @@ const PLATFORM_TOOLS: Array<{
     page: 'studio',
     icon: Layers,
     meta: '3 levels · Summaries & examples',
+    featured: true,
   },
   {
     num: '02',
@@ -74,6 +77,7 @@ const PLATFORM_TOOLS: Array<{
     page: 'quiz',
     icon: ListChecks,
     meta: 'Adaptive difficulty · Score logs',
+    featured: true,
   },
   {
     num: '06',
@@ -90,13 +94,23 @@ export const LandingPage: React.FC = () => {
   const { navigate, enterGuestMode } = useApp();
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-slate-900 dark:bg-[#0B0F1A] dark:text-slate-100">
+    <div className="relative min-h-screen overflow-x-clip bg-[#0B0915] text-[#F3EEFC]">
       <a href="#main-content" className="skip-to-main">
         Skip to main content
       </a>
 
-      {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800/80 dark:bg-[#0B0F1A]/95">
+      {/* Soft Ambient Violet Glows */}
+      <div
+        aria-hidden="true"
+        className="ln-ambient-glow pointer-events-none fixed -top-48 left-1/4 h-[520px] w-[520px] rounded-full opacity-70 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="ln-ambient-glow pointer-events-none fixed top-1/3 -right-40 h-[460px] w-[460px] rounded-full opacity-50 blur-3xl"
+      />
+
+      {/* Strict 3-Zone Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#302642]/80 bg-[#100E1C]/88 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
           <a
             href="#top"
@@ -104,22 +118,30 @@ export const LandingPage: React.FC = () => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-display text-lg font-extrabold tracking-tight text-indigo-700 dark:text-indigo-400 whitespace-nowrap shrink-0"
+            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
           >
-            LERNOVA
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#A66AFF] via-[#6935A5] to-[#54227F] text-[#F3EEFC] shadow-[0_6px_18px_-6px_rgba(166,106,255,0.7)]">
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="font-display text-lg font-extrabold tracking-tight text-[#F3EEFC]">
+              LERNOVA
+            </span>
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href="#features" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-7 text-sm font-medium text-[#AAA0BD] md:flex"
+          >
+            <a href="#features" className="shrink-0 whitespace-nowrap transition-colors hover:text-[#DCCBFA]">
               Features
             </a>
-            <a href="#how-it-works" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#how-it-works" className="shrink-0 whitespace-nowrap transition-colors hover:text-[#DCCBFA]">
               How It Works
             </a>
-            <a href="#languages" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#languages" className="shrink-0 whitespace-nowrap transition-colors hover:text-[#DCCBFA]">
               Languages
             </a>
-            <a href="#accessibility" className="hover:text-slate-900 dark:hover:text-white transition-colors whitespace-nowrap shrink-0">
+            <a href="#accessibility" className="shrink-0 whitespace-nowrap transition-colors hover:text-[#DCCBFA]">
               Accessibility
             </a>
           </nav>
@@ -127,25 +149,25 @@ export const LandingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate('auth')}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors whitespace-nowrap shrink-0"
+            className="ln-btn-primary shrink-0 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold"
           >
             Start Learning Free
           </button>
         </div>
       </header>
 
-      <main id="top">
+      <main id="top" className="relative z-10">
         {/* Hero Split */}
-        <section id="main-content" className="border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#0E1422]">
+        <section id="main-content" className="border-b border-[#302642]/70 bg-[#12101F]/55">
           <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12 lg:items-stretch lg:py-24">
             <div className="flex flex-col justify-center lg:col-span-6">
-              <p className="text-sm font-medium text-indigo-700 dark:text-indigo-400">
+              <p className="text-sm font-semibold tracking-wide text-[#A66AFF]">
                 Learn Without Limits · Inclusive AI Learning Platform
               </p>
-              <h1 className="mt-4 font-display text-[clamp(2.25rem,4.1vw,3.5rem)] font-bold leading-[1.08] tracking-tight text-slate-950 dark:text-white text-balance">
+              <h1 className="mt-4 font-display text-[clamp(2.25rem,4.1vw,3.55rem)] font-bold leading-[1.08] tracking-tight text-[#F3EEFC] text-balance">
                 Learning Without Limits. Knowledge Without Barriers.
               </h1>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300 md:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-relaxed text-[#AAA0BD] md:text-lg">
                 Experience a smarter and more accessible way to learn with AI-powered explanations,
                 multilingual support, audio learning, and personalized education.
               </p>
@@ -154,56 +176,75 @@ export const LandingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={enterGuestMode}
-                  className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700 transition-colors whitespace-nowrap shrink-0"
+                  className="ln-btn-primary inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-6 py-3 text-sm font-semibold"
                 >
                   Start Learning Free
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
                   href="#features"
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+                  className="ln-btn-secondary inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl px-6 py-3 text-sm font-semibold"
                 >
                   Explore Features
                 </a>
               </div>
 
-              <div className="mt-10 grid grid-cols-3 gap-6 border-t border-slate-200 pt-6 dark:border-slate-800">
+              <div className="mt-10 grid grid-cols-3 gap-6 border-t border-[#302642] pt-6">
                 <div>
-                  <p className="font-display text-2xl font-bold text-slate-950 dark:text-white tabular-nums">10+</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Study languages</p>
+                  <p className="font-display text-2xl font-bold text-[#DCCBFA] tabular-nums">10+</p>
+                  <p className="mt-1 text-xs text-[#AAA0BD]">Study languages</p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-bold text-slate-950 dark:text-white tabular-nums">3</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Reading levels</p>
+                  <p className="font-display text-2xl font-bold text-[#DCCBFA] tabular-nums">3</p>
+                  <p className="mt-1 text-xs text-[#AAA0BD]">Reading levels</p>
                 </div>
                 <div>
-                  <p className="font-display text-2xl font-bold text-slate-950 dark:text-white tabular-nums">WCAG</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">AA accessible design</p>
+                  <p className="font-display text-2xl font-bold text-[#DCCBFA] tabular-nums">WCAG</p>
+                  <p className="mt-1 text-xs text-[#AAA0BD]">AA accessible design</p>
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[300px] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-indigo-100 via-blue-50 to-slate-100 dark:border-slate-800 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-950">
-                <img
-                  src={HERO_IMAGE}
-                  alt="Student wearing wireless headphones studying on a laptop beside an open notebook in a sunlit modern library"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
+              <div className="ln-card-elevated relative h-full min-h-[320px] overflow-hidden rounded-3xl p-2">
+                <div className="relative h-full w-full overflow-hidden rounded-2xl bg-[#171326]">
+                  <img
+                    src={HERO_IMAGE}
+                    alt="Student wearing wireless headphones studying on a laptop beside an open notebook in a modern library"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover opacity-90"
+                    onError={(e) => {
+                      e.currentTarget.style.display = 'none';
+                    }}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0915]/85 via-[#261A3D]/20 to-transparent"
+                  />
+                  <div className="absolute right-5 bottom-5 left-5 rounded-2xl border border-[#DCCBFA]/20 bg-[#100E1C]/82 p-4 backdrop-blur-md">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-xs font-medium text-[#A66AFF]">Adaptive Study Flow</p>
+                        <p className="mt-0.5 text-sm font-semibold text-[#F3EEFC]">
+                          Simplify, listen, translate, and practice from one workspace
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-lg bg-[#261A3D] px-2.5 py-1 font-mono text-xs text-[#DCCBFA] tabular-nums">
+                        3× faster
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Core Platform Tools — Asymmetric Editorial Grid */}
+        {/* Core Platform Tools */}
         <section id="features" className="mx-auto max-w-7xl px-6 py-20 lg:py-24">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-indigo-700 dark:text-indigo-400">Platform Capabilities</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl text-balance">
+            <p className="text-sm font-semibold text-[#A66AFF]">Platform Capabilities</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F3EEFC] sm:text-4xl text-balance">
               Every tool designed around how real learners read, listen, and retain
             </h2>
           </div>
@@ -214,29 +255,39 @@ export const LandingPage: React.FC = () => {
               return (
                 <article
                   key={tool.num}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-[#121826]"
+                  className={`${
+                    tool.featured ? 'ln-card-gradient' : 'ln-card'
+                  } group flex flex-col justify-between rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A66AFF]/45 hover:shadow-[0_18px_40px_-18px_rgba(166,106,255,0.38)]`}
                 >
                   <div>
-                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                    <div className="flex items-center justify-between text-xs text-[#DCCBFA]/80">
                       <span className="font-mono tabular-nums">{tool.num}.</span>
-                      <Icon className="h-4 w-4 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#DCCBFA]/20 bg-[#261A3D]/80 text-[#DCCBFA]">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
                     </div>
-                    <h3 className="mt-4 font-display text-lg font-semibold text-slate-950 dark:text-white">
+                    <h3 className="mt-4 font-display text-lg font-semibold text-[#F3EEFC]">
                       {tool.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p
+                      className={`mt-2 text-sm leading-relaxed ${
+                        tool.featured ? 'text-[#F3EEFC]/85' : 'text-[#AAA0BD]'
+                      }`}
+                    >
                       {tool.description}
                     </p>
                   </div>
-                  <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{tool.meta}</span>
+                  <div className="mt-6 flex items-center justify-between border-t border-[#DCCBFA]/15 pt-4">
+                    <span className={`text-xs ${tool.featured ? 'text-[#DCCBFA]/85' : 'text-[#AAA0BD]'}`}>
+                      {tool.meta}
+                    </span>
                     <button
                       type="button"
                       onClick={() => navigate(tool.page)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300 whitespace-nowrap"
+                      className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#DCCBFA] transition-colors hover:text-[#F3EEFC]"
                     >
                       Open
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </button>
                   </div>
                 </article>
@@ -244,50 +295,58 @@ export const LandingPage: React.FC = () => {
             })}
           </div>
 
-          {/* Feature Spotlights (Asymmetric Media Splits) */}
+          {/* Feature Spotlights */}
           <div className="mt-16 grid gap-8 lg:grid-cols-2">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#121826]">
-              <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-900">
+            <div className="ln-card overflow-hidden rounded-3xl transition-colors hover:border-[#A66AFF]/40">
+              <div className="relative aspect-[4/3] w-full bg-[#12101F]">
                 <img
                   src={AUDIO_FEATURE_IMAGE}
                   alt="Over-ear headphones resting on an open textbook beside a tablet displaying structured notes"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover opacity-88"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171326] via-transparent to-transparent"
+                />
               </div>
               <div className="p-6">
-                <p className="text-xs text-slate-500 dark:text-slate-400">Audio & Accessibility Reader</p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-slate-950 dark:text-white">
+                <p className="text-xs font-medium text-[#A66AFF]">Audio & Accessibility Reader</p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-[#F3EEFC]">
                   Read along with live sentence highlighting and voice control
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  Switch between standard, Lexend dyslexia-friendly, and Atkinson Hyperlegible typefaces,
+                <p className="mt-2 text-sm leading-relaxed text-[#AAA0BD]">
+                  Switch between Plus Jakarta Sans, Lexend dyslexia-friendly, and Atkinson Hyperlegible typefaces,
                   adjust line and letter spacing, tint reading surfaces, or navigate hands-free by voice.
                 </p>
               </div>
             </div>
 
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-[#121826]">
-              <div className="aspect-[4/3] w-full bg-slate-100 dark:bg-slate-900">
+            <div className="ln-card overflow-hidden rounded-3xl transition-colors hover:border-[#A66AFF]/40">
+              <div className="relative aspect-[4/3] w-full bg-[#12101F]">
                 <img
                   src={MULTILINGUAL_FEATURE_IMAGE}
                   alt="Diverse university students collaborating around a study table with laptops and notebooks"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover opacity-88"
                   onError={(e) => {
                     e.currentTarget.style.display = 'none';
                   }}
                 />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#171326] via-transparent to-transparent"
+                />
               </div>
               <div className="p-6">
-                <p className="text-xs text-slate-500 dark:text-slate-400">Multilingual Hub & AI Study Buddy</p>
-                <h3 className="mt-2 font-display text-xl font-semibold text-slate-950 dark:text-white">
+                <p className="text-xs font-medium text-[#A66AFF]">Multilingual Hub & AI Study Buddy</p>
+                <h3 className="mt-2 font-display text-xl font-semibold text-[#F3EEFC]">
                   Understand complex topics in your preferred language first
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-[#AAA0BD]">
                   Ask follow-up questions with hints-first tutoring that builds real comprehension
                   instead of dumping raw answers, paired with instant vocabulary glossaries.
                 </p>
@@ -297,15 +356,15 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* How It Works */}
-        <section id="how-it-works" className="border-y border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#0E1422]">
+        <section id="how-it-works" className="border-y border-[#302642]/70 bg-[#12101F]/70">
           <div className="mx-auto max-w-7xl px-6 py-20">
             <div className="max-w-xl">
-              <p className="text-sm font-medium text-indigo-700 dark:text-indigo-400">How Lernova Works</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+              <p className="text-sm font-semibold text-[#A66AFF]">How Lernova Works</p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F3EEFC]">
                 Three clear steps from textbook to mastery
               </h2>
             </div>
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
               {[
                 {
                   step: '01. Bring your material',
@@ -320,9 +379,10 @@ export const LandingPage: React.FC = () => {
                   body: 'Hear it read aloud with sentence highlights, ask the AI tutor with hints first, and verify retention with generated quizzes.',
                 },
               ].map((item) => (
-                <div key={item.step} className="border-t border-slate-200 pt-6 dark:border-slate-800">
-                  <h3 className="font-display text-lg font-semibold text-slate-950 dark:text-white">{item.step}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{item.body}</p>
+                <div key={item.step} className="ln-card rounded-2xl p-6">
+                  <div className="mb-4 h-1 w-14 rounded-full ln-progress-fill" />
+                  <h3 className="font-display text-lg font-semibold text-[#F3EEFC]">{item.step}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#AAA0BD]">{item.body}</p>
                 </div>
               ))}
             </div>
@@ -333,18 +393,18 @@ export const LandingPage: React.FC = () => {
         <section id="accessibility" className="mx-auto max-w-7xl px-6 py-20">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-sm font-medium text-indigo-700 dark:text-indigo-400">Accessibility First</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white text-balance">
+              <p className="text-sm font-semibold text-[#A66AFF]">Accessibility First</p>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F3EEFC] text-balance">
                 Inclusive defaults built directly into every screen
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-4 text-sm leading-relaxed text-[#AAA0BD]">
                 Accessibility is not an afterthought or plugin. Every view honors keyboard navigation,
                 visible focus rings, semantic landmarks, screen-reader labels, and customizable typography.
               </p>
               <button
                 type="button"
                 onClick={() => navigate('settings')}
-                className="mt-6 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="ln-btn-secondary mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
               >
                 Try Accessibility Settings
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -356,7 +416,7 @@ export const LandingPage: React.FC = () => {
                 {
                   icon: BookOpen,
                   title: 'Dyslexia & Low-Vision Reading',
-                  text: 'Switch to Lexend or Atkinson Hyperlegible fonts, adjust font size (12px–28px), line spacing, letter spacing, and soft tinted reading papers.',
+                  text: 'Switch to Lexend or Atkinson Hyperlegible fonts, adjust font size (12px–28px), line spacing, letter spacing, and tinted reading papers.',
                 },
                 {
                   icon: Mic,
@@ -378,13 +438,15 @@ export const LandingPage: React.FC = () => {
                 return (
                   <div
                     key={benefit.title}
-                    className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#121826]"
+                    className="ln-card rounded-2xl p-6 transition-colors hover:border-[#A66AFF]/40"
                   >
-                    <Icon className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                    <h3 className="mt-4 font-display text-base font-semibold text-slate-950 dark:text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#A66AFF]/25 bg-[#261A3D] text-[#A66AFF]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 font-display text-base font-semibold text-[#F3EEFC]">
                       {benefit.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed text-[#AAA0BD]">
                       {benefit.text}
                     </p>
                   </div>
@@ -395,19 +457,19 @@ export const LandingPage: React.FC = () => {
         </section>
 
         {/* Supported Languages */}
-        <section id="languages" className="border-y border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-[#0E1422]">
+        <section id="languages" className="border-y border-[#302642]/70 bg-[#12101F]/70">
           <div className="mx-auto max-w-7xl px-6 py-20">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="text-sm font-medium text-indigo-700 dark:text-indigo-400">Multilingual Access</p>
-                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+                <p className="text-sm font-semibold text-[#A66AFF]">Multilingual Access</p>
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F3EEFC]">
                   Learn in the language you think in
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => navigate('multilingual')}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:text-indigo-800 dark:text-indigo-400 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#DCCBFA] transition-colors hover:text-[#F3EEFC]"
               >
                 Open Multilingual Hub
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -418,10 +480,10 @@ export const LandingPage: React.FC = () => {
               {LANGUAGE_OPTIONS.map((lang) => (
                 <div
                   key={lang.code}
-                  className="rounded-xl border border-slate-200 bg-[#F8F9FC] p-4 dark:border-slate-800 dark:bg-[#121826]"
+                  className="ln-card rounded-xl p-4 transition-all hover:border-[#A66AFF]/45 hover:bg-[#261A3D]/60"
                 >
-                  <p className="font-display text-lg font-semibold text-slate-950 dark:text-white">{lang.native}</p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <p className="font-display text-lg font-semibold text-[#F3EEFC]">{lang.native}</p>
+                  <p className="mt-1 text-xs text-[#AAA0BD]">
                     {lang.name} · {lang.region}
                   </p>
                 </div>
@@ -430,11 +492,11 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Sample Testimonials (Clearly Labeled) */}
+        {/* Sample Testimonials */}
         <section className="mx-auto max-w-7xl px-6 py-20">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium text-indigo-700 dark:text-indigo-400">Sample Learner Stories</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white">
+            <p className="text-sm font-semibold text-[#A66AFF]">Sample Learner Stories</p>
+            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#F3EEFC]">
               Illustrative outcomes from accessible study workflows
             </h2>
           </div>
@@ -443,24 +505,24 @@ export const LandingPage: React.FC = () => {
             {SAMPLE_TESTIMONIALS.map((item) => (
               <blockquote
                 key={item.name}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#121826]"
+                className="ln-card flex flex-col justify-between rounded-2xl p-6"
               >
-                <p className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">“{item.quote}”</p>
-                <footer className="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
-                  <p className="text-sm font-semibold text-slate-950 dark:text-white">{item.name}</p>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{item.role}</p>
-                  <p className="mt-2 text-xs font-medium text-indigo-700 dark:text-indigo-400">{item.outcome}</p>
+                <p className="text-sm leading-relaxed text-[#F3EEFC]/90">“{item.quote}”</p>
+                <footer className="mt-6 border-t border-[#302642] pt-4">
+                  <p className="text-sm font-semibold text-[#F3EEFC]">{item.name}</p>
+                  <p className="mt-0.5 text-xs text-[#AAA0BD]">{item.role}</p>
+                  <p className="mt-2 text-xs font-medium text-[#A66AFF]">{item.outcome}</p>
                 </footer>
               </blockquote>
             ))}
           </div>
 
           {/* Closing Conversion CTA */}
-          <div className="mt-20 rounded-2xl bg-indigo-700 px-8 py-14 text-center text-white dark:bg-indigo-900">
-            <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl text-balance">
+          <div className="ln-card-gradient mt-20 rounded-3xl px-8 py-14 text-center">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#F3EEFC] sm:text-4xl text-balance">
               Start studying at your pace, in your format
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-sm text-indigo-100 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-sm text-[#DCCBFA] sm:text-base">
               Open the workspace immediately in guest mode or sign in with Google to save your notes,
               uploaded PDFs, quizzes, and accessibility settings across devices.
             </p>
@@ -468,14 +530,14 @@ export const LandingPage: React.FC = () => {
               <button
                 type="button"
                 onClick={enterGuestMode}
-                className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50 transition-colors"
+                className="rounded-xl bg-[#F3EEFC] px-6 py-3 text-sm font-semibold text-[#261A3D] transition-all hover:bg-[#DCCBFA]"
               >
                 Open Student Dashboard
               </button>
               <button
                 type="button"
                 onClick={() => navigate('auth')}
-                className="rounded-lg border border-indigo-400 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-600 transition-colors"
+                className="ln-btn-secondary rounded-xl px-6 py-3 text-sm font-semibold"
               >
                 Sign In with Google
               </button>
@@ -484,36 +546,41 @@ export const LandingPage: React.FC = () => {
         </section>
       </main>
 
-      {/* Quiet Footer */}
-      <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0B0F1A]">
+      {/* Quiet Dark Footer */}
+      <footer className="border-t border-[#302642] bg-[#100E1C]">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <p className="font-display text-base font-extrabold tracking-tight text-indigo-700 dark:text-indigo-400">
-              LERNOVA
-            </p>
-            <p className="mt-2 max-w-sm text-sm text-slate-600 dark:text-slate-400">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-[#A66AFF] to-[#54227F] text-[#F3EEFC]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <p className="font-display text-base font-extrabold tracking-tight text-[#F3EEFC]">
+                LERNOVA
+              </p>
+            </div>
+            <p className="mt-3 max-w-sm text-sm text-[#AAA0BD]">
               Making quality education accessible to everyone, everywhere. Learn Without Limits.
             </p>
           </div>
           <div>
-            <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">Learning Tools</h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><button type="button" onClick={() => navigate('studio')} className="hover:text-indigo-700 dark:hover:text-indigo-400">AI Learning Studio</button></li>
-              <li><button type="button" onClick={() => navigate('pdf')} className="hover:text-indigo-700 dark:hover:text-indigo-400">Ask Your PDF</button></li>
-              <li><button type="button" onClick={() => navigate('quiz')} className="hover:text-indigo-700 dark:hover:text-indigo-400">Smart Quiz Center</button></li>
-              <li><button type="button" onClick={() => navigate('image')} className="hover:text-indigo-700 dark:hover:text-indigo-400">Image-to-Explanation</button></li>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#DCCBFA]">Learning Tools</h3>
+            <ul className="mt-3 space-y-2 text-sm text-[#AAA0BD]">
+              <li><button type="button" onClick={() => navigate('studio')} className="hover:text-[#F3EEFC]">AI Learning Studio</button></li>
+              <li><button type="button" onClick={() => navigate('pdf')} className="hover:text-[#F3EEFC]">Ask Your PDF</button></li>
+              <li><button type="button" onClick={() => navigate('quiz')} className="hover:text-[#F3EEFC]">Smart Quiz Center</button></li>
+              <li><button type="button" onClick={() => navigate('image')} className="hover:text-[#F3EEFC]">Image-to-Explanation</button></li>
             </ul>
           </div>
           <div>
-            <h3 className="text-xs font-semibold text-slate-900 dark:text-slate-100">Connect</h3>
-            <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
-              <li><a href="mailto:hello@lernova.edu" className="hover:text-indigo-700 dark:hover:text-indigo-400">hello@lernova.edu</a></li>
-              <li><button type="button" onClick={() => navigate('settings')} className="hover:text-indigo-700 dark:hover:text-indigo-400">Accessibility Settings</button></li>
-              <li><button type="button" onClick={() => navigate('dashboard')} className="hover:text-indigo-700 dark:hover:text-indigo-400">Student Dashboard</button></li>
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#DCCBFA]">Connect</h3>
+            <ul className="mt-3 space-y-2 text-sm text-[#AAA0BD]">
+              <li><a href="mailto:hello@lernova.edu" className="hover:text-[#F3EEFC]">hello@lernova.edu</a></li>
+              <li><button type="button" onClick={() => navigate('settings')} className="hover:text-[#F3EEFC]">Accessibility Settings</button></li>
+              <li><button type="button" onClick={() => navigate('dashboard')} className="hover:text-[#F3EEFC]">Student Dashboard</button></li>
             </ul>
           </div>
         </div>
-        <div className="border-t border-slate-200 px-6 py-5 text-center text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div className="border-t border-[#302642] px-6 py-5 text-center text-xs text-[#AAA0BD]">
           © 2026 LERNOVA. Built for inclusive, accessible learning.
         </div>
       </footer>

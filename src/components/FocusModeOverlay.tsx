@@ -74,25 +74,23 @@ export const FocusModeOverlay: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto lernova-reader-surface"
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#0B0915] text-[#F3EEFC]"
       role="dialog"
       aria-modal="true"
       aria-label="Distraction-free Focus Reading Mode"
     >
-      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 bg-white/95 px-6 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#302642] bg-[#100E1C]/95 px-6 py-3 backdrop-blur-md">
         <div className="flex items-center gap-4">
-          <span className="font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-            Focus Mode
-          </span>
-          <span className="font-mono text-sm font-medium text-indigo-600 dark:text-indigo-400 tabular-nums">
+          <span className="font-display text-sm font-semibold text-[#F3EEFC]">Focus Mode</span>
+          <span className="font-mono text-sm font-medium text-[#DCCBFA] tabular-nums">
             {formatTimerMMSS(secondsLeft)}
           </span>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setRunning((v) => !v)}
               aria-label={running ? 'Pause focus timer' : 'Start focus timer'}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-indigo-700 transition-colors"
+              className="ln-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold"
             >
               {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
               {running ? 'Pause' : 'Start Timer'}
@@ -104,7 +102,7 @@ export const FocusModeOverlay: React.FC = () => {
                 setSecondsLeft(initialMinutes * 60);
               }}
               aria-label="Reset focus timer"
-              className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="ln-btn-secondary rounded-xl p-1.5"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -118,7 +116,7 @@ export const FocusModeOverlay: React.FC = () => {
               setSecondsLeft(m * 60);
               setRunning(false);
             }}
-            className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+            className="ln-input rounded-xl px-2.5 py-1.5 text-xs"
           >
             <option value={15}>15 min</option>
             <option value={25}>25 min</option>
@@ -127,28 +125,25 @@ export const FocusModeOverlay: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+          <div className="flex items-center gap-1 rounded-xl border border-[#302642] bg-[#171326] p-1">
             {(['max-w-xl', 'max-w-2xl', 'max-w-4xl'] as const).map((cls, idx) => (
               <button
                 key={cls}
                 type="button"
                 onClick={() => setWidthClass(cls)}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                  widthClass === cls
-                    ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-950 dark:text-slate-100'
-                    : 'text-slate-600 dark:text-slate-400'
+                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+                  widthClass === cls ? 'bg-[#6935A5] text-[#F3EEFC]' : 'text-[#AAA0BD] hover:text-[#F3EEFC]'
                 }`}
               >
                 {idx === 0 ? 'Narrow' : idx === 1 ? 'Comfort' : 'Wide'}
               </button>
             ))}
           </div>
-
           <button
             type="button"
             onClick={() => updateSettings({ fontSize: Math.max(14, settings.fontSize - 2) })}
             aria-label="Decrease reading font size"
-            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold dark:border-slate-700"
+            className="ln-btn-secondary rounded-xl px-2.5 py-1.5 text-xs font-semibold"
           >
             A-
           </button>
@@ -156,14 +151,14 @@ export const FocusModeOverlay: React.FC = () => {
             type="button"
             onClick={() => updateSettings({ fontSize: Math.min(26, settings.fontSize + 2) })}
             aria-label="Increase reading font size"
-            className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold dark:border-slate-700"
+            className="ln-btn-secondary rounded-xl px-2.5 py-1.5 text-xs font-semibold"
           >
             A+
           </button>
           <button
             type="button"
             onClick={toggleSpeech}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+            className="ln-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium"
           >
             <Volume2 className="h-3.5 w-3.5" />
             {speaking ? 'Stop' : 'Read Aloud'}
@@ -172,7 +167,7 @@ export const FocusModeOverlay: React.FC = () => {
             type="button"
             onClick={handleClose}
             aria-label="Exit Focus Mode"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
+            className="ln-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium"
           >
             <X className="h-3.5 w-3.5" />
             Exit
@@ -181,7 +176,9 @@ export const FocusModeOverlay: React.FC = () => {
       </div>
 
       <main className={`mx-auto px-6 py-12 md:py-16 ${widthClass}`}>
-        <article className="whitespace-pre-wrap">{focusText || 'Open any simplified note or PDF passage and launch Focus Mode for distraction-free reading.'}</article>
+        <article className="lernova-reader-surface whitespace-pre-wrap rounded-2xl border border-[#302642] p-8 shadow-2xl">
+          {focusText || 'Open any simplified note or PDF passage and launch Focus Mode for distraction-free reading.'}
+        </article>
       </main>
     </div>
   );

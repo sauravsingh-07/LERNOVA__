@@ -16,12 +16,12 @@ export const ToastContainer: React.FC = () => {
         <div
           key={toast.id}
           role={toast.tone === 'error' ? 'alert' : 'status'}
-          className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-sm shadow-lg ${
+          className={`flex items-start justify-between gap-3 rounded-2xl border px-4 py-3 text-sm shadow-2xl backdrop-blur-md ${
             toast.tone === 'error'
-              ? 'border-red-200 bg-red-50 text-red-900 dark:border-red-900 dark:bg-red-950 dark:text-red-100'
+              ? 'border-[#C084FC]/50 bg-[#2A1533]/95 text-[#F3EEFC]'
               : toast.tone === 'success'
-              ? 'border-indigo-200 bg-indigo-50 text-indigo-950 dark:border-indigo-800 dark:bg-indigo-950 dark:text-indigo-100'
-              : 'border-slate-200 bg-white text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100'
+              ? 'border-[#A66AFF]/50 bg-[#261A3D]/95 text-[#F3EEFC]'
+              : 'border-[#302642] bg-[#171326]/95 text-[#DCCBFA]'
           }`}
         >
           <span>{toast.text}</span>
@@ -29,7 +29,7 @@ export const ToastContainer: React.FC = () => {
             type="button"
             onClick={() => dismissToast(toast.id)}
             aria-label="Dismiss notification"
-            className="rounded p-0.5 opacity-70 hover:opacity-100"
+            className="rounded p-0.5 text-[#AAA0BD] hover:text-[#F3EEFC]"
           >
             <X className="h-4 w-4" />
           </button>

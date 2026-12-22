@@ -3,14 +3,8 @@ import { Mic, MicOff } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { parseVoiceCommand } from '../utils/learningLogic';
 
-interface SpeechRecognitionAlternativeLike {
-  transcript: string;
-}
-interface SpeechRecognitionResultLike {
-  0: SpeechRecognitionAlternativeLike;
-}
 interface SpeechRecognitionEventLike {
-  results: { 0: SpeechRecognitionResultLike };
+  results: { 0: { 0: { transcript: string } } };
 }
 interface SpeechRecognitionLike {
   lang: string;
@@ -89,9 +83,7 @@ export const VoiceNavButton: React.FC = () => {
         }
       };
 
-      rec.onend = () => {
-        setListening(false);
-      };
+      rec.onend = () => setListening(false);
 
       recognitionRef.current = rec;
       setListening(true);
@@ -110,13 +102,11 @@ export const VoiceNavButton: React.FC = () => {
       aria-label={listening ? 'Stop voice navigation' : 'Start voice navigation'}
       aria-pressed={listening}
       title="Voice navigation (say e.g. 'Open AI tutor', 'Start a quiz', 'Switch to Hindi')"
-      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
-        listening
-          ? 'border-indigo-500 bg-indigo-600 text-white'
-          : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+      className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-medium transition-all whitespace-nowrap shrink-0 ${
+        listening ? 'ln-btn-primary' : 'ln-btn-secondary'
       }`}
     >
-      {listening ? <MicOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Mic className="h-3.5 w-3.5" aria-hidden="true" />}
+      {listening ? <MicOff className="h-3.5 w-3.5" aria-hidden="true" /> : <Mic className="h-3.5 w-3.5 text-[#A66AFF]" aria-hidden="true" />}
       <span className="hidden sm:inline">{listening ? 'Listening…' : 'Voice'}</span>
     </button>
   );

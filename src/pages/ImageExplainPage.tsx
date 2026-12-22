@@ -58,7 +58,7 @@ export const ImageExplainPage: React.FC = () => {
 
   const handleAnalyze = async () => {
     if (!isOnline) {
-      setError('Internet connection required for Gemini image analysis.');
+      setError('Internet connection required for image analysis.');
       return;
     }
     setLoading(true);
@@ -92,10 +92,10 @@ export const ImageExplainPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A66AFF]">
             Visual AI understanding · Label extraction · Screen-reader audio description
           </p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-white">
+          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#F3EEFC]">
             Image-to-Explanation Tool
           </h2>
         </div>
@@ -111,7 +111,7 @@ export const ImageExplainPage: React.FC = () => {
           />
           <label
             htmlFor="image-upload-input"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="ln-btn-secondary inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             Upload Diagram / Photo
@@ -120,13 +120,13 @@ export const ImageExplainPage: React.FC = () => {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-[#121826]">
-          <div className="aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-900">
+        <section className="ln-card space-y-4 rounded-2xl p-5 lg:col-span-5">
+          <div className="aspect-[4/3] overflow-hidden rounded-xl border border-[#302642] bg-[#12101F] p-2">
             <img
               src={previewUrl}
               alt="Educational diagram ready for explanation"
               referrerPolicy="no-referrer"
-              className="h-full w-full object-contain"
+              className="h-full w-full rounded-lg object-contain"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
@@ -135,39 +135,41 @@ export const ImageExplainPage: React.FC = () => {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="img-level" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="img-level" className="block text-xs font-semibold text-[#DCCBFA]">
                 Level
               </label>
               <select
                 id="img-level"
                 value={level}
                 onChange={(e) => setLevel(e.target.value as ComprehensionLevel)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="ln-input mt-1 w-full rounded-xl px-2.5 py-2 text-xs"
               >
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
+                <option value="Beginner" className="bg-[#12101F] text-[#F3EEFC]">Beginner</option>
+                <option value="Intermediate" className="bg-[#12101F] text-[#F3EEFC]">Intermediate</option>
+                <option value="Advanced" className="bg-[#12101F] text-[#F3EEFC]">Advanced</option>
               </select>
             </div>
             <div>
-              <label htmlFor="img-lang" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <label htmlFor="img-lang" className="block text-xs font-semibold text-[#DCCBFA]">
                 Language
               </label>
               <select
                 id="img-lang"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs dark:border-slate-700 dark:bg-slate-950"
+                className="ln-input mt-1 w-full rounded-xl px-2.5 py-2 text-xs"
               >
                 {LANGUAGE_OPTIONS.map((l) => (
-                  <option key={l.code} value={l.name}>{l.name}</option>
+                  <option key={l.code} value={l.name} className="bg-[#12101F] text-[#F3EEFC]">
+                    {l.name}
+                  </option>
                 ))}
               </select>
             </div>
           </div>
 
           <div>
-            <label htmlFor="img-question" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <label htmlFor="img-question" className="block text-xs font-semibold text-[#DCCBFA]">
               Optional question about this image
             </label>
             <input
@@ -175,8 +177,8 @@ export const ImageExplainPage: React.FC = () => {
               type="text"
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
-              placeholder="e.g. What does the blue arrow represent?"
-              className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+              placeholder="e.g. What does the arrow represent?"
+              className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
             />
           </div>
 
@@ -184,33 +186,35 @@ export const ImageExplainPage: React.FC = () => {
             type="button"
             onClick={() => void handleAnalyze()}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+            className="ln-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold disabled:opacity-60"
           >
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Eye className="h-4 w-4" />}
-            {loading ? 'Analyzing visual with Gemini…' : 'Explain This Image'}
+            {loading ? 'Analyzing visual…' : 'Explain This Image'}
           </button>
 
           {error && (
-            <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+            <p role="alert" className="rounded-xl border border-[#E2A8F0]/35 bg-[#2E1436] p-3 text-xs text-[#DCCBFA]">
               {error}
             </p>
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-[#121826]">
+        <section className="ln-card-elevated rounded-2xl p-6 lg:col-span-7">
           {loading ? (
             <div className="space-y-4 py-8" aria-busy="true">
-              <div className="h-6 w-1/2 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
-              <div className="h-20 w-full animate-pulse rounded bg-slate-100 dark:bg-slate-800/70" />
-              <div className="h-32 w-full animate-pulse rounded bg-slate-100 dark:bg-slate-800/70" />
+              <div className="h-6 w-1/2 animate-pulse rounded-lg bg-[#261A3D]" />
+              <div className="h-20 w-full animate-pulse rounded-xl bg-[#261A3D]/70" />
+              <div className="h-32 w-full animate-pulse rounded-xl bg-[#261A3D]/70" />
             </div>
           ) : !result ? (
             <div className="flex h-full min-h-[340px] flex-col items-center justify-center text-center">
-              <Eye className="h-8 w-8 text-indigo-400" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-lg font-semibold text-slate-900 dark:text-white">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#A66AFF]/30 bg-[#261A3D] text-[#A66AFF]">
+                <Eye className="h-7 w-7" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 font-display text-lg font-semibold text-[#F3EEFC]">
                 Turn any diagram into clear words and audio
               </h3>
-              <p className="mt-2 max-w-sm text-sm text-slate-600 dark:text-slate-400">
+              <p className="mt-2 max-w-sm text-sm text-[#AAA0BD]">
                 Try the loaded photosynthesis cross-section diagram or upload your own chart, slide, or
                 hand-drawn sketch.
               </p>
@@ -218,52 +222,52 @@ export const ImageExplainPage: React.FC = () => {
           ) : (
             <div className="space-y-6">
               <div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#A66AFF]">
                   {level} explanation · {language}
                 </p>
-                <h3 className="mt-1 font-display text-xl font-bold text-slate-950 dark:text-white">
+                <h3 className="mt-1 font-display text-xl font-bold text-[#F3EEFC]">
                   {result.title}
                 </h3>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <p className="text-xs font-semibold text-[#DCCBFA]">
                   Accessible audio description
                 </p>
                 <TTSPlayerBar text={result.audioDescription} languageHint={language} compact />
-                <p className="rounded-xl bg-indigo-50/60 p-3.5 text-xs leading-relaxed text-slate-700 dark:bg-indigo-950/30 dark:text-slate-300">
+                <p className="rounded-xl border border-[#A66AFF]/25 bg-[#261A3D]/70 p-3.5 text-xs leading-relaxed text-[#F3EEFC]/90">
                   {result.audioDescription}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-display text-sm font-semibold text-slate-950 dark:text-white">
+                <h4 className="font-display text-sm font-semibold text-[#F3EEFC]">
                   Simple Explanation
                 </h4>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                <p className="mt-1.5 text-sm leading-relaxed text-[#AAA0BD]">
                   {result.simpleExplanation}
                 </p>
               </div>
 
               <div>
-                <h4 className="font-display text-sm font-semibold text-slate-950 dark:text-white">
+                <h4 className="font-display text-sm font-semibold text-[#F3EEFC]">
                   Key Labels Identified
                 </h4>
-                <ul className="mt-2 divide-y divide-slate-100 dark:divide-slate-800">
+                <ul className="mt-2 divide-y divide-[#302642]">
                   {result.labels.map((item, idx) => (
                     <li key={idx} className="py-2.5 text-sm">
-                      <span className="font-semibold text-indigo-700 dark:text-indigo-400">{item.label}:</span>{' '}
-                      <span className="text-slate-700 dark:text-slate-300">{item.description}</span>
+                      <span className="font-semibold text-[#A66AFF]">{item.label}:</span>{' '}
+                      <span className="text-[#F3EEFC]/90">{item.description}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
               <div>
-                <h4 className="font-display text-sm font-semibold text-slate-950 dark:text-white">
+                <h4 className="font-display text-sm font-semibold text-[#F3EEFC]">
                   Step-by-Step Visual Walkthrough
                 </h4>
-                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-slate-700 dark:text-slate-300">
+                <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-sm text-[#AAA0BD]">
                   {result.stepByStep.map((step, idx) => (
                     <li key={idx}>{step}</li>
                   ))}

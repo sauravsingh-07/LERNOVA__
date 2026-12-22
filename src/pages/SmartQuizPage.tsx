@@ -94,10 +94,10 @@ export const SmartQuizPage: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#A66AFF]">
             Multilingual quiz generator · Instant explanations · History tracking
           </p>
-          <h2 className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-white">
+          <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-[#F3EEFC]">
             Smart Quiz Center
           </h2>
         </div>
@@ -105,7 +105,7 @@ export const SmartQuizPage: React.FC = () => {
         <button
           type="button"
           onClick={loadOfflineQuiz}
-          className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="ln-btn-secondary rounded-xl px-4 py-2 text-xs font-semibold"
         >
           Load Offline Practice Quiz
         </button>
@@ -114,9 +114,9 @@ export const SmartQuizPage: React.FC = () => {
       {/* Generator Panel */}
       {!activeQuiz ? (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-7 dark:border-slate-800 dark:bg-[#121826]">
+          <section className="ln-card space-y-4 rounded-2xl p-6 lg:col-span-7">
             <div>
-              <label htmlFor="quiz-material" className="block text-sm font-semibold text-slate-900 dark:text-white">
+              <label htmlFor="quiz-material" className="block text-sm font-semibold text-[#F3EEFC]">
                 Study notes or topic
               </label>
               <textarea
@@ -125,55 +125,57 @@ export const SmartQuizPage: React.FC = () => {
                 value={material}
                 onChange={(e) => setMaterial(e.target.value)}
                 placeholder="Paste chapter notes, simplified summaries, or describe a topic to quiz yourself on…"
-                className="mt-2 w-full rounded-xl border border-slate-300 bg-white p-3.5 text-sm leading-relaxed dark:border-slate-700 dark:bg-slate-950"
+                className="ln-input mt-2 w-full rounded-xl p-3.5 text-sm leading-relaxed"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-3">
               <div>
-                <label htmlFor="quiz-difficulty" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="quiz-difficulty" className="block text-xs font-semibold text-[#DCCBFA]">
                   Difficulty
                 </label>
                 <select
                   id="quiz-difficulty"
                   value={difficulty}
                   onChange={(e) => setDifficulty(e.target.value as QuizDifficulty)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
                 >
-                  <option value="easy">Easy</option>
-                  <option value="medium">Medium</option>
-                  <option value="hard">Hard</option>
+                  <option value="easy" className="bg-[#12101F] text-[#F3EEFC]">Easy</option>
+                  <option value="medium" className="bg-[#12101F] text-[#F3EEFC]">Medium</option>
+                  <option value="hard" className="bg-[#12101F] text-[#F3EEFC]">Hard</option>
                 </select>
               </div>
               <div>
-                <label htmlFor="quiz-lang" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="quiz-lang" className="block text-xs font-semibold text-[#DCCBFA]">
                   Language
                 </label>
                 <select
                   id="quiz-lang"
                   value={language}
                   onChange={(e) => setLanguage(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
                 >
                   {LANGUAGE_OPTIONS.map((l) => (
-                    <option key={l.code} value={l.name}>{l.name}</option>
+                    <option key={l.code} value={l.name} className="bg-[#12101F] text-[#F3EEFC]">
+                      {l.name}
+                    </option>
                   ))}
                 </select>
               </div>
               <div>
-                <label htmlFor="quiz-count" className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="quiz-count" className="block text-xs font-semibold text-[#DCCBFA]">
                   Questions
                 </label>
                 <select
                   id="quiz-count"
                   value={questionCount}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
+                  className="ln-input mt-1 w-full rounded-xl px-3 py-2 text-sm"
                 >
-                  <option value={3}>3 questions</option>
-                  <option value={4}>4 questions</option>
-                  <option value={5}>5 questions</option>
-                  <option value={8}>8 questions</option>
+                  <option value={3} className="bg-[#12101F] text-[#F3EEFC]">3 questions</option>
+                  <option value={4} className="bg-[#12101F] text-[#F3EEFC]">4 questions</option>
+                  <option value={5} className="bg-[#12101F] text-[#F3EEFC]">5 questions</option>
+                  <option value={8} className="bg-[#12101F] text-[#F3EEFC]">8 questions</option>
                 </select>
               </div>
             </div>
@@ -182,41 +184,41 @@ export const SmartQuizPage: React.FC = () => {
               type="button"
               onClick={() => void handleGenerate()}
               disabled={generating}
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="ln-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               {generating ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
-              {generating ? 'Generating quiz with Gemini…' : 'Generate Smart Quiz'}
+              {generating ? 'Generating quiz…' : 'Generate Smart Quiz'}
             </button>
 
             {error && (
-              <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+              <p role="alert" className="rounded-xl border border-[#E2A8F0]/35 bg-[#2E1436] p-3 text-xs text-[#DCCBFA]">
                 {error}
               </p>
             )}
           </section>
 
           {/* Quiz History */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 lg:col-span-5 dark:border-slate-800 dark:bg-[#121826]">
-            <h3 className="font-display text-base font-semibold text-slate-950 dark:text-white">
+          <section className="ln-card-elevated rounded-2xl p-6 lg:col-span-5">
+            <h3 className="font-display text-base font-semibold text-[#F3EEFC]">
               Quiz History
             </h3>
             {quizAttempts.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+              <p className="mt-4 text-sm text-[#AAA0BD]">
                 Complete your first quiz to see scores and accuracy history here.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
+              <ul className="mt-4 divide-y divide-[#302642]">
                 {quizAttempts.slice(0, 8).map((attempt) => (
                   <li key={attempt.id} className="flex items-center justify-between gap-3 py-3">
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
+                      <p className="truncate text-sm font-medium text-[#F3EEFC]">
                         {attempt.topic}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="text-xs text-[#AAA0BD]">
                         {attempt.difficulty} · {attempt.language} · {new Date(attempt.completedAt).toLocaleDateString()}
                       </p>
                     </div>
-                    <span className="shrink-0 font-mono text-sm font-semibold tabular-nums text-indigo-700 dark:text-indigo-400">
+                    <span className="shrink-0 font-mono text-sm font-semibold text-[#DCCBFA] tabular-nums">
                       {attempt.score}/{attempt.totalQuestions} ({attempt.percentage}%)
                     </span>
                   </li>
@@ -227,13 +229,13 @@ export const SmartQuizPage: React.FC = () => {
         </div>
       ) : (
         /* Active Quiz Runner */
-        <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#121826]">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
+        <section className="ln-card space-y-6 rounded-2xl p-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#302642] pb-4">
             <div>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-[#A66AFF]">
                 {activeQuiz.difficulty} · {activeQuiz.language} · {answeredCount}/{activeQuiz.questions.length} answered
               </p>
-              <h3 className="mt-1 font-display text-xl font-bold text-slate-950 dark:text-white">
+              <h3 className="mt-1 font-display text-xl font-bold text-[#F3EEFC]">
                 {activeQuiz.topic}
               </h3>
             </div>
@@ -244,7 +246,7 @@ export const SmartQuizPage: React.FC = () => {
                 setSubmitted(false);
                 setResult(null);
               }}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200"
+              className="ln-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               New Quiz
@@ -252,19 +254,19 @@ export const SmartQuizPage: React.FC = () => {
           </div>
 
           {submitted && result && (
-            <div className="rounded-xl border border-indigo-200 bg-indigo-50/70 p-5 dark:border-indigo-900 dark:bg-indigo-950/40">
+            <div className="ln-card-gradient rounded-2xl p-5">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium text-indigo-700 dark:text-indigo-300">Quiz Complete</p>
-                  <p className="mt-1 font-display text-2xl font-bold text-slate-950 dark:text-white tabular-nums">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#DCCBFA]">Quiz Complete</p>
+                  <p className="mt-1 font-display text-2xl font-bold text-[#F3EEFC] tabular-nums">
                     {result.score} / {result.totalQuestions} correct ({result.percentage}%)
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 text-xs">
                   {Object.entries(result.topicBreakdown).map(([topic, stats]) => (
-                    <div key={topic} className="rounded-lg bg-white px-3 py-2 dark:bg-slate-900">
-                      <span className="font-semibold text-slate-900 dark:text-white">{topic}</span>:{' '}
-                      <span className="font-mono tabular-nums text-indigo-700 dark:text-indigo-400">
+                    <div key={topic} className="rounded-xl border border-[#DCCBFA]/25 bg-[#100E1C]/65 px-3 py-2">
+                      <span className="font-semibold text-[#F3EEFC]">{topic}</span>:{' '}
+                      <span className="font-mono text-[#DCCBFA] tabular-nums">
                         {stats.correct}/{stats.total}
                       </span>
                     </div>
@@ -279,15 +281,15 @@ export const SmartQuizPage: React.FC = () => {
               const selected = answers[q.id];
               const isCorrect = selected === q.correctIndex;
               return (
-                <fieldset key={q.id} className="rounded-xl border border-slate-200 p-5 dark:border-slate-800">
-                  <legend className="px-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <fieldset key={q.id} className="rounded-2xl border border-[#302642] bg-[#12101F]/80 p-5">
+                  <legend className="px-2 text-xs font-medium text-[#A66AFF]">
                     Question {qIdx + 1} · {q.subtopic}
                   </legend>
-                  <p className="mt-1 font-display text-base font-semibold text-slate-950 dark:text-white">
+                  <p className="mt-1 font-display text-base font-semibold text-[#F3EEFC]">
                     {q.question}
                   </p>
 
-                  <div className="mt-4 space-y-2">
+                  <div className="mt-4 space-y-2.5">
                     {q.options.map((opt, oIdx) => {
                       const chosen = selected === oIdx;
                       const showRight = submitted && oIdx === q.correctIndex;
@@ -299,27 +301,37 @@ export const SmartQuizPage: React.FC = () => {
                           disabled={submitted}
                           onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: oIdx }))}
                           aria-pressed={chosen}
-                          className={`flex w-full items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-colors ${
+                          className={`flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all ${
                             showRight
-                              ? 'border-emerald-500 bg-emerald-50 text-emerald-950 dark:border-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-100'
+                              ? 'border-[#A66AFF] bg-[#261A3D] text-[#F3EEFC] ring-1 ring-[#DCCBFA]/45'
                               : showWrong
-                              ? 'border-red-400 bg-red-50 text-red-950 dark:border-red-700 dark:bg-red-950/40 dark:text-red-100'
+                              ? 'border-[#E2A8F0]/55 bg-[#2E1436] text-[#DCCBFA]'
                               : chosen
-                              ? 'border-indigo-600 bg-indigo-50 text-indigo-950 dark:border-indigo-500 dark:bg-indigo-950/50 dark:text-indigo-100'
-                              : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                              ? 'border-[#A66AFF] bg-[#54227F]/45 text-[#F3EEFC]'
+                              : 'border-[#302642] bg-[#171326] text-[#F3EEFC]/90 hover:border-[#A66AFF]/45 hover:bg-[#261A3D]/60'
                           }`}
                         >
                           <span>{opt}</span>
-                          {showRight && <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />}
-                          {showWrong && <XCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />}
+                          {showRight && (
+                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#DCCBFA]">
+                              <CheckCircle2 className="h-4 w-4 text-[#A66AFF]" aria-hidden="true" />
+                              Correct
+                            </span>
+                          )}
+                          {showWrong && (
+                            <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-[#E2A8F0]">
+                              <XCircle className="h-4 w-4 text-[#E2A8F0]" aria-hidden="true" />
+                              Incorrect
+                            </span>
+                          )}
                         </button>
                       );
                     })}
                   </div>
 
                   {submitted && (
-                    <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-700 dark:bg-slate-900 dark:text-slate-300">
-                      <strong>Explanation:</strong> {q.explanation}
+                    <p className="mt-4 rounded-xl border border-[#302642] bg-[#171326] p-3 text-xs leading-relaxed text-[#AAA0BD]">
+                      <strong className="text-[#DCCBFA]">Explanation:</strong> {q.explanation}
                     </p>
                   )}
                 </fieldset>
@@ -333,7 +345,7 @@ export const SmartQuizPage: React.FC = () => {
                 type="button"
                 disabled={answeredCount < activeQuiz.questions.length}
                 onClick={() => void handleSubmit()}
-                className="rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="ln-btn-primary rounded-xl px-6 py-3 text-sm font-semibold disabled:opacity-50"
               >
                 Submit Quiz ({answeredCount}/{activeQuiz.questions.length})
               </button>

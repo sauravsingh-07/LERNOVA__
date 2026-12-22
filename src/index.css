@@ -2,34 +2,132 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --color-canvas: #0B0915;
+  --color-secondary: #12101F;
+  --color-sidebar: #100E1C;
+  --color-card: #171326;
+  --color-elevated: #261A3D;
+  --color-royal-deep: #54227F;
+  --color-royal: #6935A5;
+  --color-accent: #A66AFF;
+  --color-lavender: #DCCBFA;
+  --color-ink: #F3EEFC;
+  --color-muted: #AAA0BD;
+  --color-line: #302642;
+
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --font-dyslexia: "Lexend", "Atkinson Hyperlegible", system-ui, sans-serif;
-  --font-hyperlegible: "Atkinson Hyperlegible", "DM Sans", system-ui, sans-serif;
+  --font-hyperlegible: "Atkinson Hyperlegible", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 :root {
-  --lernova-reader-font: "DM Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  --lernova-reader-font: "Plus Jakarta Sans", system-ui, sans-serif;
   --lernova-reader-size: 16px;
   --lernova-reader-line: 1.7;
   --lernova-reader-spacing: 0em;
-  --lernova-reader-bg: #FFFFFF;
-  --lernova-reader-fg: #0F172A;
-}
-
-.dark {
-  --lernova-reader-bg: #121826;
-  --lernova-reader-fg: #F1F5F9;
+  --lernova-reader-bg: #171326;
+  --lernova-reader-fg: #F3EEFC;
 }
 
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  background-color: #0B0915;
+  color: #F3EEFC;
+}
+
+body {
+  background-color: #0B0915;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(105, 53, 165, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(84, 34, 127, 0.18) 0%, transparent 38%),
+    radial-gradient(circle at 50% 96%, rgba(166, 106, 255, 0.1) 0%, transparent 44%);
+  background-attachment: fixed;
+  color: #F3EEFC;
 }
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
+}
+
+/* Global reusable LERNOVA dark-purple surface tokens */
+.ln-card {
+  background: linear-gradient(180deg, rgba(23, 19, 38, 0.94) 0%, rgba(18, 16, 31, 0.96) 100%);
+  border: 1px solid #302642;
+  box-shadow: 0 12px 32px -16px rgba(5, 3, 12, 0.72), inset 0 1px 0 rgba(220, 203, 250, 0.05);
+}
+
+.ln-card-elevated {
+  background: linear-gradient(165deg, rgba(38, 26, 61, 0.92) 0%, rgba(23, 19, 38, 0.96) 100%);
+  border: 1px solid rgba(166, 106, 255, 0.24);
+  box-shadow: 0 18px 40px -18px rgba(84, 34, 127, 0.35), inset 0 1px 0 rgba(220, 203, 250, 0.08);
+}
+
+.ln-card-gradient {
+  background: linear-gradient(135deg, #54227F 0%, #6935A5 52%, #261A3D 100%);
+  border: 1px solid rgba(220, 203, 250, 0.22);
+  box-shadow: 0 20px 44px -20px rgba(105, 53, 165, 0.55), inset 0 1px 0 rgba(243, 238, 252, 0.14);
+}
+
+.ln-btn-primary {
+  background: linear-gradient(135deg, #6935A5 0%, #54227F 100%);
+  color: #F3EEFC;
+  border: 1px solid rgba(220, 203, 250, 0.24);
+  box-shadow: 0 8px 24px -10px rgba(166, 106, 255, 0.55);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease, filter 180ms ease;
+}
+.ln-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.09);
+  box-shadow: 0 12px 30px -8px rgba(166, 106, 255, 0.7);
+}
+
+.ln-btn-secondary {
+  background-color: #171326;
+  color: #DCCBFA;
+  border: 1px solid rgba(220, 203, 250, 0.22);
+  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
+}
+.ln-btn-secondary:hover:not(:disabled) {
+  background-color: #261A3D;
+  border-color: rgba(166, 106, 255, 0.5);
+  box-shadow: 0 0 20px -8px rgba(166, 106, 255, 0.45);
+}
+
+.ln-input {
+  background-color: #12101F;
+  color: #F3EEFC;
+  border: 1px solid #302642;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.ln-input::placeholder {
+  color: #82769A;
+}
+.ln-input:focus {
+  border-color: #A66AFF;
+  box-shadow: 0 0 0 3px rgba(166, 106, 255, 0.18);
+  outline: none;
+}
+
+.ln-progress-track {
+  background-color: #261A3D;
+}
+
+.ln-progress-fill {
+  background: linear-gradient(90deg, #54227F 0%, #6935A5 40%, #A66AFF 78%, #DCCBFA 100%);
+}
+
+.ln-nav-active {
+  background: linear-gradient(135deg, rgba(105, 53, 165, 0.48) 0%, rgba(38, 26, 61, 0.85) 100%);
+  color: #F3EEFC;
+  border: 1px solid rgba(166, 106, 255, 0.36);
+  box-shadow: 0 8px 24px -12px rgba(166, 106, 255, 0.55);
+}
+
+.ln-ambient-glow {
+  background: radial-gradient(circle, rgba(166, 106, 255, 0.24) 0%, rgba(84, 34, 127, 0.08) 50%, transparent 72%);
 }
 
 /* Global accessibility modes */
@@ -42,17 +140,17 @@ html[data-font-mode="hyperlegible"] body {
 }
 
 html[data-contrast="high"] {
-  filter: contrast(1.18);
+  filter: contrast(1.16);
 }
 
 html[data-contrast="high"] *:focus-visible {
-  outline: 3px solid #4F46E5 !important;
+  outline: 3px solid #DCCBFA !important;
   outline-offset: 2px !important;
 }
 
 /* Accessible focus ring everywhere */
 *:focus-visible {
-  outline: 2px solid #4F46E5;
+  outline: 2px solid #A66AFF;
   outline-offset: 2px;
 }
 
@@ -81,15 +179,32 @@ html[data-contrast="high"] *:focus-visible {
   left: 16px;
   z-index: 100;
   padding: 10px 18px;
-  background: #4F46E5;
-  color: #FFFFFF;
-  border-radius: 8px;
+  background: linear-gradient(135deg, #6935A5, #54227F);
+  color: #F3EEFC;
+  border: 1px solid #DCCBFA;
+  border-radius: 10px;
   font-weight: 600;
   font-size: 14px;
   transition: top 0.15s ease;
 }
 .skip-to-main:focus {
   top: 16px;
+}
+
+/* Subtle dark purple scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0915;
+}
+::-webkit-scrollbar-thumb {
+  background: #302642;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #54227F;
 }
 
 @media (prefers-reduced-motion: reduce) {
